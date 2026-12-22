@@ -7,7 +7,7 @@ description: Diretrizes obrigatórias de desenvolvimento do projeto F1 (Python).
 
 Este documento é o **guia operacional obrigatório** do projeto. Ele vale para pessoas desenvolvedoras e para agentes de IA. Tudo marcado como **DEVE** ou **PROIBIDO** é regra. Não é sugestão.
 
-> **Escopo do projeto:** consumo e análise de dados da [OpenF1 API](https://openf1.org/docs/) (veja o resumo em `doc_api.md`).
+> **Escopo do projeto:** consumo e análise de dados da [OpenF1 API](https://openf1.org/docs/) (veja o resumo em `docs/api-openf1.md`).
 > **Pacote Python:** `f1`, localizado em `src/f1/`.
 
 ---
@@ -38,6 +38,7 @@ Este documento é o **guia operacional obrigatório** do projeto. Ele vale para 
 | **pytest-mock** | Fixture `mocker` para simular dependências | sem configuração |
 | **MkDocs Material** | Site de documentação técnica | `mkdocs.yml` + `docs/` |
 | **mkdocstrings[python]** | Gera a referência da API a partir das docstrings | `mkdocs.yml` |
+| **taskipy** | Atalhos `poetry run task test`, `lint`, `format` e `docs` | `pyproject.toml` → `[tool.taskipy.tasks]` |
 
 Regras gerais:
 
@@ -552,43 +553,10 @@ Vale para pessoas e agentes. Uma tarefa só está concluída quando:
 
 ## 9. Estado atual do repositório e pendências de configuração
 
-Esta seção registra o que falta para o repositório atender a este padrão. **Os itens abaixo não foram aplicados.** Cada um precisa de autorização explícita antes de ser feito.
+As pendências de configuração originais (`.python-version`, `poetry.lock`, dependências de dev/docs, blocos `[tool.ruff]`, `[tool.pytest.ini_options]` e `[tool.coverage.*]`, `mkdocs.yml` e `docs/`, `.gitignore`, `[project].description` e a mudança de `doc_api.md` para `docs/api-openf1.md`) **foram aplicadas** na implementação do dashboard.
+
+Pendência que continua aberta:
 
 | Item | Situação atual | Ação necessária |
 |---|---|---|
-| `.python-version` | Ausente | `pyenv local 3.13.x` e versionar o arquivo |
-| pyenv | Não está instalado/no PATH nesta máquina (Windows) | Instalar o pyenv-win (seção 2.2) |
-| `poetry.lock` | Ausente | `poetry install` / `poetry lock` e versionar |
-| Dependências de dev/docs | Nenhuma declarada | Rodar os comandos da seção 2.4 |
-| `[tool.ruff]` | Ausente no `pyproject.toml` | Adicionar o bloco da seção 3.3 |
-| `[tool.pytest.ini_options]` e `[tool.coverage.*]` | Ausentes | Adicionar os blocos da seção 4.5 |
-| `mkdocs.yml` e `docs/` | Ausentes | Criar conforme as seções 5.3 e 5.4 |
-| `doc_api.md` | Na raiz | Mover para `docs/api-openf1.md` |
-| `.gitignore` | Ausente | Criar com, no mínimo, o conteúdo abaixo |
-| `[project].description` | Vazio | Preencher com a descrição do projeto |
-
-Conteúdo mínimo sugerido para o `.gitignore`:
-
-```gitignore
-# Ambiente
-.venv/
-poetry.toml
-__pycache__/
-*.py[cod]
-
-# Ferramentas
-.ruff_cache/
-.pytest_cache/
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-
-# Documentação
-site/
-
-# Segredos
-.env
-```
-
-Depois de aplicar as pendências, esta seção deve ser atualizada ou removida.
+| pyenv | Não está instalado/no PATH nesta máquina (Windows). O `.python-version` (3.13.14) foi criado à mão e o Poetry aponta para um Python 3.13.14 já instalado no sistema. | Instalar o pyenv-win (seção 2.2) e rodar `pyenv install 3.13.14` |

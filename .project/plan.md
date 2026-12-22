@@ -129,13 +129,16 @@ class MeetingRepo(ABC):
     @abstractmethod
     def list_by_year(self, year: int) -> list[Meeting]: ...
 
+
 class SessionRepo(ABC):
     @abstractmethod
     def list_by_meeting(self, meeting_key: int) -> list[Session]: ...
 
+
 class LapRepo(ABC):
     @abstractmethod
     def list_by_session(self, session_key: int) -> list[Lap]: ...
+
 
 class DriverRepo(ABC):
     @abstractmethod

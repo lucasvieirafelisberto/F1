@@ -1,13 +1,18 @@
 [project]
 name = "f1"
 version = "0.1.0"
-description = ""
+description = "Dashboard Streamlit com as voltas mais rápidas por circuito, usando dados da OpenF1 API"
 authors = [
     {name = "Lucas Vieira Felisberto",email = "106781231+lucasvieirafelisberto@users.noreply.github.com."}
 ]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "requests (>=2.34.2,<3.0.0)",
+    "pydantic (>=2.14.4,<3.0.0)",
+    "streamlit (>=1.69.0,<2.0.0)",
+    "pandas (>=3.1.2,<4.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)"
 ]
 
 [tool.poetry]
@@ -16,3 +21,83 @@ packages = [{include = "f1", from = "src"}]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.8,<0.18.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "pytest-mock (>=3.17.0,<4.0.0)",
+    "taskipy (>=1.14.1,<2.0.0) ; python_version >= \"3.13\" and python_version < \"4.0\""
+]
+docs = [
+    "mkdocs-material (>=9.8.3,<10.0.0)",
+    "mkdocstrings[python] (>=1.0.8,<2.0.0)"
+]
+
+[tool.taskipy.tasks]
+# Atalhos: poetry run task <nome>
+test = { cmd = "pytest", help = "Roda os testes com cobertura (mínimo de 50%)" }
+lint = { cmd = "ruff check . && ruff format --check .", help = "Verifica lint e formatação sem alterar arquivos" }
+format = { cmd = "ruff check . --fix && ruff format .", help = "Corrige o lint automático e formata o código" }
+docs = { cmd = "mkdocs build --strict", help = "Compila a documentação sem avisos (gera site/)" }
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes (inclui F401: import não utilizado)
+    "I",        # isort (ordem dos imports)
+    "N",        # pep8-naming
+    "UP",       # pyupgrade (sintaxe moderna)
+    "B",        # flake8-bugbear (bugs prováveis)
+    "C4",       # flake8-comprehensions
+    "SIM",      # flake8-simplify
+    "PTH",      # usar pathlib em vez de os.path
+    "S",        # flake8-bandit (segurança)
+    "PT",       # flake8-pytest-style
+    "TID",      # flake8-tidy-imports
+    "RUF",      # regras específicas do Ruff
+]
+
+[tool.ruff.lint.per-file-ignores]
+# assert é a forma idiomática de verificar resultados no pytest
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.isort]
+known-first-party = ["f1"]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=f1",
+    "--cov-report=term-missing",
+]
+
+[tool.coverage.run]
+source = ["f1"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 50
+show_missing = true
+skip_covered = false
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]
