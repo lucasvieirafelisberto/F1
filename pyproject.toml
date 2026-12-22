@@ -1,0 +1,18 @@
+[project]
+name = "f1"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Lucas Vieira Felisberto",email = "106781231+lucasvieirafelisberto@users.noreply.github.com."}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{include = "f1", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
