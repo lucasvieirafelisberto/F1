@@ -1,0 +1,19 @@
+# Ambiente
+.venv/
+poetry.toml
+__pycache__/
+*.py[cod]
+
+# Ferramentas
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Documentação
+site/
+
+# Segredos
+.env
