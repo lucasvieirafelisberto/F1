@@ -50,7 +50,13 @@ Valores inválidos geram uma mensagem clara na tela do dashboard.
 poetry run task format   # ruff check . --fix + ruff format .
 poetry run task lint     # ruff check . + ruff format --check .
 poetry run task test     # pytest; falha se a cobertura de f1 ficar abaixo de 50%
-poetry run task docs     # mkdocs build --strict
+poetry run task docs-build  # mkdocs build --strict
+```
+
+Para navegar pela documentação localmente, com recarga automática a cada alteração:
+
+```bash
+poetry run task docs     # mkdocs serve → http://127.0.0.1:8000
 ```
 
 As tarefas são definidas com o [taskipy](https://github.com/taskipy/taskipy) em

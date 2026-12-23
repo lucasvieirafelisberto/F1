@@ -23,10 +23,8 @@ Atalhos com [taskipy](https://github.com/taskipy/taskipy) (`poetry run task --li
 | `poetry run task test` | Testes com cobertura (`pytest`; falha abaixo de 50%) |
 | `poetry run task lint` | `ruff check .` + `ruff format --check .` (não altera arquivos) |
 | `poetry run task format` | `ruff check . --fix` + `ruff format .` |
-| `poetry run task docs` | `mkdocs build --strict` |
-
-Para ver a documentação com recarga automática: `poetry run mkdocs serve`
-(<http://127.0.0.1:8000>).
+| `poetry run task docs` | `mkdocs serve`: documentação com recarga automática em <http://127.0.0.1:8000> |
+| `poetry run task docs-build` | `mkdocs build --strict` (gera `site/`, falha com avisos) |
 
 As regras do projeto estão em [`.project/SKILL.md`](.project/SKILL.md) e a documentação
 completa, em `docs/`.
