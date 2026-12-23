@@ -1,0 +1,51 @@
+# Hooks do pre-commit. Instalação (uma vez por clone):
+#   poetry run pre-commit install --hook-type pre-commit --hook-type pre-push
+# Rodar em todos os arquivos:
+#   poetry run pre-commit run --all-files
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  # Hooks locais usam as ferramentas do ambiente do Poetry, nas versões do poetry.lock.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: poetry run ruff check --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: poetry run ruff format
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: poetry-check
+        name: poetry check --lock
+        entry: poetry check --lock
+        language: system
+        files: ^(pyproject\.toml|poetry\.lock)$
+        pass_filenames: false
+
+      - id: pytest
+        name: pytest (cobertura >= 50%)
+        entry: poetry run pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
