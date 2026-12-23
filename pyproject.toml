@@ -40,7 +40,8 @@ docs = [
 test = { cmd = "pytest", help = "Roda os testes com cobertura (mínimo de 50%)" }
 lint = { cmd = "ruff check . && ruff format --check .", help = "Verifica lint e formatação sem alterar arquivos" }
 format = { cmd = "ruff check . --fix && ruff format .", help = "Corrige o lint automático e formata o código" }
-docs = { cmd = "mkdocs build --strict", help = "Compila a documentação sem avisos (gera site/)" }
+docs = { cmd = "mkdocs serve", help = "Servidor local da documentação com recarga automática (http://127.0.0.1:8000)" }
+docs-build = { cmd = "mkdocs build --strict", help = "Compila a documentação sem avisos (gera site/)" }
 
 [tool.ruff]
 target-version = "py313"

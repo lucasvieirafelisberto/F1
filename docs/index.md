@@ -1,7 +1,7 @@
 # F1 — Voltas mais rápidas por circuito
 
-Dashboard [Streamlit](https://streamlit.io/) que mostra as **N voltas mais rápidas** (padrão: 5)
-de cada circuito e o piloto que fez cada uma, com dados históricos gratuitos da
+Dashboard [Streamlit](https://streamlit.io/) que mostra as **voltas mais rápidas** de cada
+circuito (as 5 primeiras por padrão, quantidade configurável) e o piloto que fez cada uma, com dados históricos gratuitos da
 [OpenF1 API](https://openf1.org/docs/) (a partir de 2023).
 
 ## Como funciona

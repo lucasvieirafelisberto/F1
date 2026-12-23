@@ -38,7 +38,7 @@ Este documento é o **guia operacional obrigatório** do projeto. Ele vale para 
 | **pytest-mock** | Fixture `mocker` para simular dependências | sem configuração |
 | **MkDocs Material** | Site de documentação técnica | `mkdocs.yml` + `docs/` |
 | **mkdocstrings[python]** | Gera a referência da API a partir das docstrings | `mkdocs.yml` |
-| **taskipy** | Atalhos `poetry run task test`, `lint`, `format` e `docs` | `pyproject.toml` → `[tool.taskipy.tasks]` |
+| **taskipy** | Atalhos `poetry run task test`, `lint`, `format`, `docs` e `docs-build` | `pyproject.toml` → `[tool.taskipy.tasks]` |
 
 Regras gerais:
 
@@ -453,8 +453,8 @@ nav:
 
 | Objetivo | Comando |
 |---|---|
-| Servidor local com recarga automática | `poetry run mkdocs serve` (abre em <http://127.0.0.1:8000>) |
-| Build do site (gera `site/`) | `poetry run mkdocs build --strict` |
+| Servidor local com recarga automática | `poetry run task docs` (`mkdocs serve`, abre em <http://127.0.0.1:8000>) |
+| Build do site (gera `site/`) | `poetry run task docs-build` (`mkdocs build --strict`) |
 
 ---
 
