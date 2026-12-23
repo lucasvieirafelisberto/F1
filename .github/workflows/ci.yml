@@ -1,0 +1,99 @@
+# Pipeline de CI: roda as mesmas verificações do .project/SKILL.md §7.3
+# (lint, formatação, testes com cobertura >= 50% e build estrito da documentação).
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  POETRY_VERSION: "2.5.1"
+  # O poetry.toml não é versionado; isto reproduz o `virtualenvs.in-project true`.
+  POETRY_VIRTUALENVS_IN_PROJECT: "true"
+  POETRY_NO_INTERACTION: "1"
+
+jobs:
+  lint:
+    name: Lint (Ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: poetry
+
+      - name: Conferir pyproject.toml e poetry.lock
+        run: poetry check --lock
+
+      - name: Instalar dependências
+        run: poetry install --with dev
+
+      - name: ruff check
+        run: poetry run ruff check . --output-format=github
+
+      - name: ruff format --check
+        run: poetry run ruff format --check .
+
+  test:
+    name: Testes (pytest + cobertura)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: poetry
+
+      - name: Instalar dependências
+        run: poetry install --with dev
+
+      - name: pytest
+        # O limite de 50% vem de [tool.coverage.report] fail_under no pyproject.toml.
+        run: poetry run pytest --cov-report=xml
+
+      - name: Publicar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  docs:
+    name: Documentação (MkDocs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Instalar Poetry
+        run: pipx install "poetry==${POETRY_VERSION}"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: poetry
+
+      - name: Instalar dependências
+        run: poetry install --with docs
+
+      - name: mkdocs build --strict
+        run: poetry run mkdocs build --strict
