@@ -79,8 +79,16 @@ jobs:
           if-no-files-found: ignore
 
   docs:
-    name: Documentação (MkDocs)
+    name: Deploy da documentação (GitHub Pages)
+    # Publica só o que chega na main, depois de lint e testes passarem.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [lint, test]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # o gh-deploy faz push na branch gh-pages
+    concurrency:
+      group: docs-deploy
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
 
@@ -95,5 +103,11 @@ jobs:
       - name: Instalar dependências
         run: poetry install --with docs
 
-      - name: mkdocs build --strict
-        run: poetry run mkdocs build --strict
+      - name: Configurar autor dos commits da gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: mkdocs gh-deploy
+        # --strict mantém a regra do SKILL: avisos na documentação barram o deploy.
+        run: poetry run mkdocs gh-deploy --strict --force
