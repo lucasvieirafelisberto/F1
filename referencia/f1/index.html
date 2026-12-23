@@ -1,0 +1,6979 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Consumo e análise de dados da OpenF1 API">
+      
+      
+      
+      
+        <link rel="prev" href="../../api-openf1/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Referência - F1</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#referencia-da-api" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="F1" class="md-header__button md-logo" aria-label="F1" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            F1
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Referência
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="F1" class="md-nav__button md-logo" aria-label="F1" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    F1
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Uso
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Uso
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uso/exemplos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exemplos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-openf1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenF1 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        f1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dashboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dashboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.build_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.available_years" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        available_years
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.meeting_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        meeting_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.team_colour_hex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        team_colour_hex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.entries_to_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entries_to_table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.entries_to_chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entries_to_chart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        domain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="domain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.FastestLapEntry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FastestLapEntry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FastestLapEntry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.FastestLapEntry.lap_time_formatted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lap_time_formatted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        repositories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="repositories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.MeetingRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MeetingRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MeetingRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.MeetingRepo.list_by_year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.SessionRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SessionRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SessionRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.SessionRepo.list_by_meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.LapRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LapRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LapRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.LapRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.DriverRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DriverRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DriverRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.DriverRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F1DashboardService
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="F1DashboardService">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.list_circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_circuits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.list_sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.get_top_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_top_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ingestion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ingestion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.OpenF1Error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        http_client
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="http_client">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.RETRY_STATUS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RETRY_STATUS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.HttpClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HttpClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HttpClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.HttpClient.get_json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.build_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openf1_client
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="openf1_client">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1MeetingRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1MeetingRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo.list_by_year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1SessionRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1SessionRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1SessionRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1SessionRepo.list_by_meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1LapRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1LapRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1LapRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1LapRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1DriverRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1DriverRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1DriverRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1DriverRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        processing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lap_processor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="lap_processor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor.filter_valid_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        filter_valid_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor.compute_top_n_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compute_top_n_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.utils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        utils
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="utils">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        config
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.MIN_YEAR" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MIN_YEAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.Settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.load_settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="logger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.ROOT_LOGGER_NAME" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROOT_LOGGER_NAME
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.KeyValueFormatter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KeyValueFormatter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="KeyValueFormatter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.KeyValueFormatter.format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.configure_logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        configure_logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.get_logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        f1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dashboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dashboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.build_service" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_service
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.available_years" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        available_years
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.meeting_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        meeting_label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.team_colour_hex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        team_colour_hex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.entries_to_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entries_to_table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.entries_to_chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        entries_to_chart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.dashboard.main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        domain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="domain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Lap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.Driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.FastestLapEntry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FastestLapEntry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FastestLapEntry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.models.FastestLapEntry.lap_time_formatted" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lap_time_formatted
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        repositories
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="repositories">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.MeetingRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MeetingRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MeetingRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.MeetingRepo.list_by_year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.SessionRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SessionRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SessionRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.SessionRepo.list_by_meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.LapRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LapRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LapRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.LapRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.DriverRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DriverRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DriverRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.repositories.DriverRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F1DashboardService
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="F1DashboardService">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.list_circuits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_circuits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.list_sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.domain.services.F1DashboardService.get_top_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_top_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ingestion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ingestion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.OpenF1Error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1Error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        http_client
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="http_client">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.RETRY_STATUS" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RETRY_STATUS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.HttpClient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HttpClient
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HttpClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.HttpClient.get_json" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_json
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.http_client.build_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        openf1_client
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="openf1_client">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1MeetingRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1MeetingRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo.list_by_year" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_year
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1SessionRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1SessionRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1SessionRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1SessionRepo.list_by_meeting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_meeting
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1LapRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1LapRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1LapRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1LapRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1DriverRepo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenF1DriverRepo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OpenF1DriverRepo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.ingestion.openf1_client.OpenF1DriverRepo.list_by_session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_by_session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        processing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="processing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lap_processor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="lap_processor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor.filter_valid_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        filter_valid_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.processing.lap_processor.compute_top_n_laps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        compute_top_n_laps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f1.utils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        utils
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="utils">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        config
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="config">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.MIN_YEAR" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MIN_YEAR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.Settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.config.load_settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        load_settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        logger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="logger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.ROOT_LOGGER_NAME" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROOT_LOGGER_NAME
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.KeyValueFormatter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KeyValueFormatter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="KeyValueFormatter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.KeyValueFormatter.format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.configure_logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        configure_logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#f1.utils.logger.get_logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="referencia-da-api">Referência da API<a class="headerlink" href="#referencia-da-api" title="Permanent link">&para;</a></h1>
+<p>Gerada automaticamente a partir das docstrings do pacote <code>f1</code>.</p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="f1"></a>
+    <div class="doc doc-contents first">
+
+        <p>F1: voltas mais rápidas por circuito com dados da OpenF1 API.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="f1.dashboard" class="doc doc-heading">
+            <code>dashboard</code>
+
+
+<a href="#f1.dashboard" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Dashboard Streamlit: as voltas mais rápidas por circuito.</p>
+<p>É o <em>composition root</em> da aplicação: o único lugar que liga configuração,
+cliente HTTP, repositórios e serviço. Execute com:</p>
+<div class="highlight"><pre><span></span><code>poetry<span class="w"> </span>run<span class="w"> </span>streamlit<span class="w"> </span>run<span class="w"> </span>src/f1/dashboard.py
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.build_service" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">build_service</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.build_service" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Monta o serviço com as implementações concretas (OpenF1).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>settings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Settings
+
+
+  
+      dataclass
+   (f1.utils.config.Settings)" href="#f1.utils.config.Settings">Settings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Configurações carregadas por <code>load_settings</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="F1DashboardService (f1.domain.services.F1DashboardService)" href="#f1.domain.services.F1DashboardService">F1DashboardService</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Serviço pronto para uso.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.available_years" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">available_years</span><span class="p">(</span><span class="n">default_year</span><span class="p">,</span> <span class="n">today</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.available_years" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Temporadas oferecidas no seletor, da mais recente para a mais antiga.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>default_year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ano padrão da configuração (sempre incluído).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>today</code>
+            </td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Data de referência; por padrão, agora (UTC).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="int">int</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lista de anos a partir de 2023.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.meeting_label" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">meeting_label</span><span class="p">(</span><span class="n">meeting</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.meeting_label" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Texto exibido no seletor de circuito.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meeting</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Meeting (f1.domain.models.Meeting)" href="#f1.domain.models.Meeting">Meeting</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meeting a exibir.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Texto no formato <code>meeting_name — circuit_short_name</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.team_colour_hex" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">team_colour_hex</span><span class="p">(</span><span class="n">colour</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.team_colour_hex" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Normaliza a cor da equipe para <code>#RRGGBB</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>colour</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cor no formato <code>RRGGBB</code> (com ou sem <code>#</code>) ou <code>None</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cor com <code>#</code>, ou uma cor neutra se o valor for vazio ou inválido.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.entries_to_table" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">entries_to_table</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.entries_to_table" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Converte o ranking na tabela exibida no dashboard.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>entries</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="FastestLapEntry (f1.domain.models.FastestLapEntry)" href="#f1.domain.models.FastestLapEntry">FastestLapEntry</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ranking calculado pelo serviço.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>DataFrame com as colunas de <code>TABLE_COLUMNS</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.entries_to_chart" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">entries_to_chart</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span></code>
+
+<a href="#f1.dashboard.entries_to_chart" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Converte o ranking nos dados do gráfico de barras.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>entries</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="FastestLapEntry (f1.domain.models.FastestLapEntry)" href="#f1.domain.models.FastestLapEntry">FastestLapEntry</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ranking calculado pelo serviço.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>DataFrame com <code>Volta</code> (rótulo único por linha), <code>Tempo (s)</code> e <code>Cor</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="f1.dashboard.main" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">main</span><span class="p">()</span></code>
+
+<a href="#f1.dashboard.main" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Ponto de entrada do dashboard Streamlit.</p>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="f1.domain" class="doc doc-heading">
+            <code>domain</code>
+
+
+<a href="#f1.domain" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Domínio: modelos, contratos de repositório e serviços de aplicação.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.domain.models" class="doc doc-heading">
+            <code>models</code>
+
+
+<a href="#f1.domain.models" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Modelos de dados (Pydantic v2) para as respostas da OpenF1 API.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.models.Meeting" class="doc doc-heading">
+            <code>Meeting</code>
+
+
+<a href="#f1.domain.models.Meeting" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.domain.models._F1Model">_F1Model</span></code></p>
+
+
+
+        <p>Fim de semana de Grande Prêmio ou de testes.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.meeting_key">meeting_key</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador do meeting.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.meeting_name">meeting_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome do evento (ex.: <code>Singapore Grand Prix</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.circuit_short_name">circuit_short_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome curto do circuito (ex.: <code>Singapore</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.country_name">country_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>País do evento.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.year">year</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Temporada.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Meeting.date_start">date_start</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Início do fim de semana (UTC).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.models.Session" class="doc doc-heading">
+            <code>Session</code>
+
+
+<a href="#f1.domain.models.Session" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.domain.models._F1Model">_F1Model</span></code></p>
+
+
+
+        <p>Sessão de um meeting (treino, classificação, sprint ou corrida).</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.session_key">session_key</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador da sessão.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.meeting_key">meeting_key</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meeting ao qual a sessão pertence.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.session_name">session_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome da sessão (ex.: <code>Qualifying</code>, <code>Race</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.session_type">session_type</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tipo da sessão (ex.: <code>Practice</code>, <code>Qualifying</code>, <code>Race</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.date_start">date_start</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Início da sessão (UTC).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Session.is_cancelled">is_cancelled</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Indica se a sessão foi cancelada.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.models.Lap" class="doc doc-heading">
+            <code>Lap</code>
+
+
+<a href="#f1.domain.models.Lap" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.domain.models._F1Model">_F1Model</span></code></p>
+
+
+
+        <p>Volta de um piloto em uma sessão.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.session_key">session_key</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessão da volta.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.driver_number">driver_number</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número do piloto.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.lap_number">lap_number</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número da volta na sessão.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.lap_duration">lap_duration</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Duração da volta em segundos; <code>None</code> se incompleta.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.duration_sector_1">duration_sector_1</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Duração do setor 1 em segundos.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.duration_sector_2">duration_sector_2</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Duração do setor 2 em segundos.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.duration_sector_3">duration_sector_3</span></code></td>
+            <td>
+                  <code><span title="float">float</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Duração do setor 3 em segundos.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.is_pit_out_lap">is_pit_out_lap</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Indica se é a volta de saída do pit.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Lap.date_start">date_start</span></code></td>
+            <td>
+                  <code><span title="datetime.datetime">datetime</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Horário de início da volta (UTC).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.models.Driver" class="doc doc-heading">
+            <code>Driver</code>
+
+
+<a href="#f1.domain.models.Driver" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.domain.models._F1Model">_F1Model</span></code></p>
+
+
+
+        <p>Piloto inscrito em uma sessão.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.session_key">session_key</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessão do cadastro.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.driver_number">driver_number</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número do piloto.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.full_name">full_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome completo.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.name_acronym">name_acronym</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sigla de três letras (ex.: <code>VER</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.team_name">team_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Equipe.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.team_colour">team_colour</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cor da equipe em hexadecimal <code>RRGGBB</code>, sem <code>#</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.Driver.headshot_url">headshot_url</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL da foto do piloto.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.models.FastestLapEntry" class="doc doc-heading">
+            <code>FastestLapEntry</code>
+
+
+<a href="#f1.domain.models.FastestLapEntry" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.domain.models._F1Model">_F1Model</span></code></p>
+
+
+
+        <p>Linha do ranking de voltas mais rápidas.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.position">position</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Posição no ranking (começa em 1).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.driver_number">driver_number</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número do piloto.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.driver_name">driver_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome completo do piloto (ou <code>#&lt;número&gt;</code> se desconhecido).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.name_acronym">name_acronym</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sigla do piloto.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.team_name">team_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Equipe do piloto.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.team_colour">team_colour</span></code></td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cor da equipe em hexadecimal <code>RRGGBB</code>, sem <code>#</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.lap_duration">lap_duration</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tempo da volta em segundos.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.lap_number">lap_number</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número da volta na sessão.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.session_name">session_name</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessão em que a volta foi feita.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.domain.models.FastestLapEntry.circuit">circuit</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome curto do circuito.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h5 id="f1.domain.models.FastestLapEntry.lap_time_formatted" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">lap_time_formatted</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+  </span>
+
+<a href="#f1.domain.models.FastestLapEntry.lap_time_formatted" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Tempo da volta no formato <code>M:SS.mmm</code> (ex.: <code>1:32.456</code>).</p>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.domain.repositories" class="doc doc-heading">
+            <code>repositories</code>
+
+
+<a href="#f1.domain.repositories" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Contratos (ABCs) de acesso a dados usados pelos serviços de domínio.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.repositories.MeetingRepo" class="doc doc-heading">
+            <code>MeetingRepo</code>
+
+
+<a href="#f1.domain.repositories.MeetingRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Fonte de meetings (fins de semana de GP).</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.repositories.MeetingRepo.list_by_year" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_year</span><span class="p">(</span><span class="n">year</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+<a href="#f1.domain.repositories.MeetingRepo.list_by_year" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista os meetings de uma temporada.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Temporada (a partir de 2023).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Meeting (f1.domain.models.Meeting)" href="#f1.domain.models.Meeting">Meeting</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meetings da temporada.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.repositories.SessionRepo" class="doc doc-heading">
+            <code>SessionRepo</code>
+
+
+<a href="#f1.domain.repositories.SessionRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Fonte de sessões de um meeting.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.repositories.SessionRepo.list_by_meeting" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_meeting</span><span class="p">(</span><span class="n">meeting_key</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+<a href="#f1.domain.repositories.SessionRepo.list_by_meeting" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista as sessões de um meeting.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meeting_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador do meeting.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Session (f1.domain.models.Session)" href="#f1.domain.models.Session">Session</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessões do meeting.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.repositories.LapRepo" class="doc doc-heading">
+            <code>LapRepo</code>
+
+
+<a href="#f1.domain.repositories.LapRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Fonte de voltas de uma sessão.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.repositories.LapRepo.list_by_session" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_session</span><span class="p">(</span><span class="n">session_key</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+<a href="#f1.domain.repositories.LapRepo.list_by_session" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista todas as voltas de uma sessão.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador da sessão.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Lap (f1.domain.models.Lap)" href="#f1.domain.models.Lap">Lap</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Voltas de todos os pilotos da sessão.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.repositories.DriverRepo" class="doc doc-heading">
+            <code>DriverRepo</code>
+
+
+<a href="#f1.domain.repositories.DriverRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="abc.ABC">ABC</span></code></p>
+
+
+
+        <p>Fonte de pilotos inscritos em uma sessão.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.repositories.DriverRepo.list_by_session" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_session</span><span class="p">(</span><span class="n">session_key</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-abstractmethod"><code>abstractmethod</code></small>
+  </span>
+
+<a href="#f1.domain.repositories.DriverRepo.list_by_session" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista os pilotos de uma sessão.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador da sessão.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Driver (f1.domain.models.Driver)" href="#f1.domain.models.Driver">Driver</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pilotos da sessão.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.domain.services" class="doc doc-heading">
+            <code>services</code>
+
+
+<a href="#f1.domain.services" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Serviço de aplicação que orquestra repositórios e processamento.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.domain.services.F1DashboardService" class="doc doc-heading">
+            <code>F1DashboardService</code>
+
+
+<a href="#f1.domain.services.F1DashboardService" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Casos de uso do dashboard: listar circuitos e montar o ranking de voltas.</p>
+<p>O serviço depende apenas das abstrações de repositório; não conhece HTTP
+nem Streamlit.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meetings</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="MeetingRepo (f1.domain.repositories.MeetingRepo)" href="#f1.domain.repositories.MeetingRepo">MeetingRepo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Repositório de meetings.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sessions</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SessionRepo (f1.domain.repositories.SessionRepo)" href="#f1.domain.repositories.SessionRepo">SessionRepo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Repositório de sessões.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>laps</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="LapRepo (f1.domain.repositories.LapRepo)" href="#f1.domain.repositories.LapRepo">LapRepo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Repositório de voltas.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>drivers</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="DriverRepo (f1.domain.repositories.DriverRepo)" href="#f1.domain.repositories.DriverRepo">DriverRepo</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Repositório de pilotos.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional; por padrão usa o logger do módulo.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">service</span> <span class="o">=</span> <span class="n">F1DashboardService</span><span class="p">(</span><span class="n">meeting_repo</span><span class="p">,</span> <span class="n">session_repo</span><span class="p">,</span> <span class="n">lap_repo</span><span class="p">,</span> <span class="n">driver_repo</span><span class="p">)</span>
+<span class="n">meeting</span> <span class="o">=</span> <span class="n">service</span><span class="o">.</span><span class="n">list_circuits</span><span class="p">(</span><span class="mi">2024</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">top5</span> <span class="o">=</span> <span class="n">service</span><span class="o">.</span><span class="n">get_top_laps</span><span class="p">(</span><span class="n">meeting</span><span class="o">.</span><span class="n">meeting_key</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.services.F1DashboardService.list_circuits" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_circuits</span><span class="p">(</span><span class="n">year</span><span class="p">)</span></code>
+
+<a href="#f1.domain.services.F1DashboardService.list_circuits" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista os meetings de uma temporada em ordem cronológica.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Temporada (a partir de 2023).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Meeting (f1.domain.models.Meeting)" href="#f1.domain.models.Meeting">Meeting</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meetings ordenados por <code>date_start</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.services.F1DashboardService.list_sessions" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_sessions</span><span class="p">(</span><span class="n">meeting_key</span><span class="p">,</span> <span class="n">session_types</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.domain.services.F1DashboardService.list_sessions" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista as sessões não canceladas de um meeting.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meeting_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador do meeting.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_types</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tipos de sessão aceitos (ex.: <code>{"Race", "Qualifying"}</code>).
+Compara com <code>session_type</code> e com <code>session_name</code>. <code>None</code> aceita todos.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Session (f1.domain.models.Session)" href="#f1.domain.models.Session">Session</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessões filtradas, em ordem cronológica.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.domain.services.F1DashboardService.get_top_laps" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_top_laps</span><span class="p">(</span><span class="n">meeting_key</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">session_types</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.domain.services.F1DashboardService.get_top_laps" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Monta o ranking das <code>n</code> voltas mais rápidas de um meeting.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meeting_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador do meeting.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Quantidade de voltas no ranking.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_types</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Tipos de sessão considerados. <code>None</code> considera todos.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>circuit</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome do circuito exibido no ranking. Por padrão, usa
+<code>"Meeting &lt;meeting_key&gt;"</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="FastestLapEntry (f1.domain.models.FastestLapEntry)" href="#f1.domain.models.FastestLapEntry">FastestLapEntry</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ranking com até <code>n</code> voltas. Lista vazia se não houver voltas válidas.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se <code>n</code> for menor ou igual a zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="f1.ingestion" class="doc doc-heading">
+            <code>ingestion</code>
+
+
+<a href="#f1.ingestion" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Ingestão: acesso HTTP à OpenF1 API e repositórios concretos.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="f1.ingestion.OpenF1Error" class="doc doc-heading">
+            <code>OpenF1Error</code>
+
+
+<a href="#f1.ingestion.OpenF1Error" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="Exception">Exception</span></code></p>
+
+
+
+        <p>Falha ao consultar a OpenF1 API (rede, HTTP ou resposta inesperada).</p>
+<p>A mensagem é segura para exibir ao usuário: não traz detalhes internos.</p>
+
+
+
+
+
+
+
+
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.ingestion.http_client" class="doc doc-heading">
+            <code>http_client</code>
+
+
+<a href="#f1.ingestion.http_client" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Cliente HTTP da OpenF1 com retry, timeout e logging.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="f1.ingestion.http_client.RETRY_STATUS" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">RETRY_STATUS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">429</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">502</span><span class="p">,</span> <span class="mi">503</span><span class="p">,</span> <span class="mi">504</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#f1.ingestion.http_client.RETRY_STATUS" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Códigos HTTP que disparam nova tentativa.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.ingestion.http_client.HttpClient" class="doc doc-heading">
+            <code>HttpClient</code>
+
+
+<a href="#f1.ingestion.http_client.HttpClient" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Cliente HTTP mínimo para endpoints que retornam listas JSON.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>base_url</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL base da API (ex.: valor de <code>OPENF1_BASE_URL</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>timeout</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Timeout de cada requisição, em segundos.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>session</code>
+            </td>
+            <td>
+                  <code><span title="requests.Session">Session</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessão HTTP injetada. Por padrão, usa <code>build_session()</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.ingestion.http_client.HttpClient.get_json" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_json</span><span class="p">(</span><span class="n">endpoint</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.http_client.HttpClient.get_json" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Faz um GET e devolve a lista JSON da resposta.</p>
+<p>A OpenF1 responde <code>404</code> quando a consulta não tem resultados; nesse
+caso o método devolve uma lista vazia.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>endpoint</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome do endpoint (ex.: <code>laps</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>params</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Parâmetros de query string.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<span title="dict">dict</span>[<span title="str">str</span>, <span title="typing.Any">Any</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Lista de objetos JSON.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OpenF1Error (f1.ingestion.OpenF1Error)" href="#f1.ingestion.OpenF1Error">OpenF1Error</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Em caso de timeout, falha de conexão, erro HTTP
+(exceto 404) ou resposta que não seja uma lista JSON.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.ingestion.http_client.build_session" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">build_session</span><span class="p">(</span><span class="n">retries</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">backoff_factor</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.http_client.build_session" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Cria uma <code>requests.Session</code> com retry exponencial para GET.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>retries</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Número máximo de novas tentativas.</p>
+              </div>
+            </td>
+            <td>
+                  <code>3</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>backoff_factor</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fator do backoff exponencial entre tentativas.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.5</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="requests.Session">Session</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessão configurada para <code>http://</code> e <code>https://</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.ingestion.openf1_client" class="doc doc-heading">
+            <code>openf1_client</code>
+
+
+<a href="#f1.ingestion.openf1_client" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Repositórios concretos que leem a OpenF1 API via <code>HttpClient</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.ingestion.openf1_client.OpenF1MeetingRepo" class="doc doc-heading">
+            <code>OpenF1MeetingRepo</code>
+
+
+<a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.ingestion.openf1_client._OpenF1Repo">_OpenF1Repo</span></code>, <code><a class="autorefs autorefs-internal" title="MeetingRepo (f1.domain.repositories.MeetingRepo)" href="#f1.domain.repositories.MeetingRepo">MeetingRepo</a></code></p>
+
+
+
+        <p>Meetings lidos do endpoint <code>meetings</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>client</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HttpClient (f1.ingestion.http_client.HttpClient)" href="#f1.ingestion.http_client.HttpClient">HttpClient</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cliente HTTP da OpenF1.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.ingestion.openf1_client.OpenF1MeetingRepo.list_by_year" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_year</span><span class="p">(</span><span class="n">year</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.openf1_client.OpenF1MeetingRepo.list_by_year" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista os meetings de uma temporada.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>year</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Temporada (a partir de 2023).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Meeting (f1.domain.models.Meeting)" href="#f1.domain.models.Meeting">Meeting</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Meetings da temporada.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se <code>year</code> for anterior a 2023.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OpenF1Error (f1.ingestion.OpenF1Error)" href="#f1.ingestion.OpenF1Error">OpenF1Error</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se a consulta à API falhar.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.ingestion.openf1_client.OpenF1SessionRepo" class="doc doc-heading">
+            <code>OpenF1SessionRepo</code>
+
+
+<a href="#f1.ingestion.openf1_client.OpenF1SessionRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.ingestion.openf1_client._OpenF1Repo">_OpenF1Repo</span></code>, <code><a class="autorefs autorefs-internal" title="SessionRepo (f1.domain.repositories.SessionRepo)" href="#f1.domain.repositories.SessionRepo">SessionRepo</a></code></p>
+
+
+
+        <p>Sessões lidas do endpoint <code>sessions</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>client</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HttpClient (f1.ingestion.http_client.HttpClient)" href="#f1.ingestion.http_client.HttpClient">HttpClient</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cliente HTTP da OpenF1.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.ingestion.openf1_client.OpenF1SessionRepo.list_by_meeting" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_meeting</span><span class="p">(</span><span class="n">meeting_key</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.openf1_client.OpenF1SessionRepo.list_by_meeting" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista as sessões de um meeting.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>meeting_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador do meeting.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Session (f1.domain.models.Session)" href="#f1.domain.models.Session">Session</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessões do meeting.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OpenF1Error (f1.ingestion.OpenF1Error)" href="#f1.ingestion.OpenF1Error">OpenF1Error</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se a consulta à API falhar.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.ingestion.openf1_client.OpenF1LapRepo" class="doc doc-heading">
+            <code>OpenF1LapRepo</code>
+
+
+<a href="#f1.ingestion.openf1_client.OpenF1LapRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.ingestion.openf1_client._OpenF1Repo">_OpenF1Repo</span></code>, <code><a class="autorefs autorefs-internal" title="LapRepo (f1.domain.repositories.LapRepo)" href="#f1.domain.repositories.LapRepo">LapRepo</a></code></p>
+
+
+
+        <p>Voltas lidas do endpoint <code>laps</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>client</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HttpClient (f1.ingestion.http_client.HttpClient)" href="#f1.ingestion.http_client.HttpClient">HttpClient</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cliente HTTP da OpenF1.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.ingestion.openf1_client.OpenF1LapRepo.list_by_session" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_session</span><span class="p">(</span><span class="n">session_key</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.openf1_client.OpenF1LapRepo.list_by_session" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista todas as voltas de uma sessão (uma única chamada).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador da sessão.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Lap (f1.domain.models.Lap)" href="#f1.domain.models.Lap">Lap</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Voltas de todos os pilotos da sessão.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OpenF1Error (f1.ingestion.OpenF1Error)" href="#f1.ingestion.OpenF1Error">OpenF1Error</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se a consulta à API falhar.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.ingestion.openf1_client.OpenF1DriverRepo" class="doc doc-heading">
+            <code>OpenF1DriverRepo</code>
+
+
+<a href="#f1.ingestion.openf1_client.OpenF1DriverRepo" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="f1.ingestion.openf1_client._OpenF1Repo">_OpenF1Repo</span></code>, <code><a class="autorefs autorefs-internal" title="DriverRepo (f1.domain.repositories.DriverRepo)" href="#f1.domain.repositories.DriverRepo">DriverRepo</a></code></p>
+
+
+
+        <p>Pilotos lidos do endpoint <code>drivers</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>client</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="HttpClient (f1.ingestion.http_client.HttpClient)" href="#f1.ingestion.http_client.HttpClient">HttpClient</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Cliente HTTP da OpenF1.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>logger</code>
+            </td>
+            <td>
+                  <code><span title="logging.Logger">Logger</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger opcional.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.ingestion.openf1_client.OpenF1DriverRepo.list_by_session" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">list_by_session</span><span class="p">(</span><span class="n">session_key</span><span class="p">)</span></code>
+
+<a href="#f1.ingestion.openf1_client.OpenF1DriverRepo.list_by_session" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lista os pilotos de uma sessão.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>session_key</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Identificador da sessão.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Driver (f1.domain.models.Driver)" href="#f1.domain.models.Driver">Driver</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pilotos da sessão.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="OpenF1Error (f1.ingestion.OpenF1Error)" href="#f1.ingestion.OpenF1Error">OpenF1Error</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se a consulta à API falhar.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="f1.processing" class="doc doc-heading">
+            <code>processing</code>
+
+
+<a href="#f1.processing" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Processamento puro dos dados (sem I/O).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.processing.lap_processor" class="doc doc-heading">
+            <code>lap_processor</code>
+
+
+<a href="#f1.processing.lap_processor" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Filtro e ranking de voltas. Funções puras, sem I/O.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.processing.lap_processor.filter_valid_laps" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">filter_valid_laps</span><span class="p">(</span><span class="n">laps</span><span class="p">)</span></code>
+
+<a href="#f1.processing.lap_processor.filter_valid_laps" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Descarta as voltas que não servem para o ranking.</p>
+<p>São descartadas as voltas sem tempo (<code>lap_duration</code> nulo), com tempo
+menor ou igual a zero e as voltas de saída do pit.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>laps</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="Lap (f1.domain.models.Lap)" href="#f1.domain.models.Lap">Lap</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Voltas brutas.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="Lap (f1.domain.models.Lap)" href="#f1.domain.models.Lap">Lap</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Voltas válidas, na ordem original.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.processing.lap_processor.compute_top_n_laps" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">compute_top_n_laps</span><span class="p">(</span><span class="n">laps</span><span class="p">,</span> <span class="n">drivers</span><span class="p">,</span> <span class="n">sessions</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></code>
+
+<a href="#f1.processing.lap_processor.compute_top_n_laps" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Monta o ranking das <code>n</code> voltas mais rápidas.</p>
+<p>Cada volta é ligada ao piloto pela chave <code>(session_key, driver_number)</code> e
+à sessão por <code>session_key</code>. A ordenação é crescente por <code>lap_duration</code>,
+com desempate pelo horário de início da volta (<code>date_start</code>).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>laps</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="Lap (f1.domain.models.Lap)" href="#f1.domain.models.Lap">Lap</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Voltas já filtradas por <code>filter_valid_laps</code>. Voltas sem tempo
+são ignoradas.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>drivers</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="Driver (f1.domain.models.Driver)" href="#f1.domain.models.Driver">Driver</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pilotos das sessões envolvidas.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>sessions</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Iterable">Iterable</span>[<a class="autorefs autorefs-internal" title="Session (f1.domain.models.Session)" href="#f1.domain.models.Session">Session</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Sessões envolvidas.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>circuit</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome do circuito exibido em cada linha.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Quantidade máxima de voltas no ranking.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="FastestLapEntry (f1.domain.models.FastestLapEntry)" href="#f1.domain.models.FastestLapEntry">FastestLapEntry</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Até <code>n</code> entradas, com <code>position</code> de 1 a n. Piloto sem cadastro na</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="list">list</span>[<a class="autorefs autorefs-internal" title="FastestLapEntry (f1.domain.models.FastestLapEntry)" href="#f1.domain.models.FastestLapEntry">FastestLapEntry</a>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>sessão aparece como <code>#&lt;driver_number&gt;</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se <code>n</code> for menor ou igual a zero.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">top</span> <span class="o">=</span> <span class="n">compute_top_n_laps</span><span class="p">(</span>
+    <span class="n">filter_valid_laps</span><span class="p">(</span><span class="n">laps</span><span class="p">),</span> <span class="n">drivers</span><span class="p">,</span> <span class="n">sessions</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="s2">"Singapore"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">top</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">driver_name</span><span class="p">,</span> <span class="n">top</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lap_time_formatted</span><span class="p">)</span>
+</code></pre></div>
+</details>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="f1.utils" class="doc doc-heading">
+            <code>utils</code>
+
+
+<a href="#f1.utils" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents ">
+
+        <p>Utilitários transversais: configuração e logging.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.utils.config" class="doc doc-heading">
+            <code>config</code>
+
+
+<a href="#f1.utils.config" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Leitura e validação das configurações a partir de variáveis de ambiente.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="f1.utils.config.MIN_YEAR" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">MIN_YEAR</span> <span class="o">=</span> <span class="mi">2023</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#f1.utils.config.MIN_YEAR" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Primeira temporada com dados disponíveis na OpenF1 API.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.utils.config.Settings" class="doc doc-heading">
+            <code>Settings</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#f1.utils.config.Settings" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Configurações da aplicação.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.utils.config.Settings.base_url">base_url</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>URL base da OpenF1 API (sem barra final).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.utils.config.Settings.request_timeout">request_timeout</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Timeout das requisições HTTP, em segundos.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.utils.config.Settings.default_year">default_year</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Temporada selecionada por padrão no dashboard.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.utils.config.Settings.top_n_laps">top_n_laps</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Quantidade padrão de voltas exibidas no ranking.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="f1.utils.config.Settings.log_level">log_level</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nível de log (<code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>, <code>CRITICAL</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.utils.config.load_settings" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">load_settings</span><span class="p">(</span><span class="n">env</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.utils.config.load_settings" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Carrega e valida as configurações.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>env</code>
+            </td>
+            <td>
+                  <code><span title="collections.abc.Mapping">Mapping</span>[<span title="str">str</span>, <span title="str">str</span>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapeamento com as variáveis. Quando omitido, usa <code>os.environ</code>.
+Útil para injetar valores nos testes.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Settings
+
+
+  
+      dataclass
+   (f1.utils.config.Settings)" href="#f1.utils.config.Settings">Settings</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Configurações validadas.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Se <code>OPENF1_BASE_URL</code> estiver ausente ou se algum valor for
+inválido (timeout ≤ 0, ano anterior a 2023, N ≤ 0 ou nível de log
+desconhecido).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<h3 id="f1.utils.logger" class="doc doc-heading">
+            <code>logger</code>
+
+
+<a href="#f1.utils.logger" class="headerlink" title="Permanent link">&para;</a></h3>
+
+    <div class="doc doc-contents ">
+
+        <p>Logging estruturado no formato <code>chave=valor</code>.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="f1.utils.logger.ROOT_LOGGER_NAME" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">ROOT_LOGGER_NAME</span> <span class="o">=</span> <span class="s1">'f1'</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#f1.utils.logger.ROOT_LOGGER_NAME" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Nome do logger raiz do pacote; todos os loggers do projeto ficam abaixo dele.</p>
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h4 id="f1.utils.logger.KeyValueFormatter" class="doc doc-heading">
+            <code>KeyValueFormatter</code>
+
+
+<a href="#f1.utils.logger.KeyValueFormatter" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="logging.Formatter">Formatter</span></code></p>
+
+
+
+        <p>Formatter que acrescenta os campos do <code>extra</code> como <code>chave=valor</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h5 id="f1.utils.logger.KeyValueFormatter.format" class="doc doc-heading">
+            <code class="highlight language-python"><span class="nb">format</span><span class="p">(</span><span class="n">record</span><span class="p">)</span></code>
+
+<a href="#f1.utils.logger.KeyValueFormatter.format" class="headerlink" title="Permanent link">&para;</a></h5>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Formata o registro e anexa os campos extras.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>record</code>
+            </td>
+            <td>
+                  <code><span title="logging.LogRecord">LogRecord</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Registro de log.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Linha de log formatada.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.utils.logger.configure_logging" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">configure_logging</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#f1.utils.logger.configure_logging" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Configura o logger raiz do pacote uma única vez.</p>
+<p>Chamadas seguintes apenas atualizam o nível, sem duplicar handlers.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>level</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nível de log. Quando omitido, usa <code>LOG_LEVEL</code> ou <code>INFO</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="logging.Logger">Logger</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>O logger raiz do pacote (<code>f1</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="f1.utils.logger.get_logger" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">get_logger</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+<a href="#f1.utils.logger.get_logger" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Retorna um logger do pacote, garantindo que o logging esteja configurado.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nome do logger, normalmente <code>__name__</code>. Nomes fora do pacote
+são colocados abaixo de <code>f1</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="logging.Logger">Logger</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Logger configurado com o formato estruturado.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="highlight"><pre><span></span><code><span class="n">logger</span> <span class="o">=</span> <span class="n">get_logger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"voltas carregadas"</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="p">{</span><span class="s2">"session_key"</span><span class="p">:</span> <span class="mi">9161</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">:</span> <span class="mi">412</span><span class="p">})</span>
+</code></pre></div>
+</details>
+
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
