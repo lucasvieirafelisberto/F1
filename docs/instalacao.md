@@ -22,7 +22,10 @@ poetry env use "$(pyenv which python)"
 # 3. Dependências de produção + dev + docs
 poetry install --with dev,docs
 
-# 4. Conferência
+# 4. Hooks do Git (Ruff no commit, pytest no push)
+poetry run pre-commit install
+
+# 5. Conferência
 poetry run python --version
 ```
 

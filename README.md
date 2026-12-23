@@ -8,6 +8,7 @@ que fez cada uma, usando dados da [OpenF1 API](https://openf1.org/docs/).
 ```bash
 poetry config virtualenvs.in-project true --local
 poetry install --with dev,docs
+poetry run pre-commit install   # hooks: Ruff no commit, pytest no push
 cp .env.example .env            # PowerShell: Copy-Item .env.example .env
 poetry run streamlit run src/f1/dashboard.py
 ```
